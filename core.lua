@@ -121,7 +121,11 @@ local function installUnitApiGuards(targetApi)
 end
 
 function Core.InstallApiGuards(targetApi)
-    installUnitApiGuards(targetApi)
+    -- Newer clients make the addon `api` table read-only ("Addon API: 'api' is
+    -- read-only (libraries can publish as api._Name)"). The guards are optional,
+    -- so skip them when the write is refused instead of failing the whole load.
+    local ok = pcall(installUnitApiGuards, targetApi)
+    return ok
 end
 
 Core.InstallApiGuards(api)
